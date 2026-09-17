@@ -13,6 +13,11 @@ public class BulletScriipt : MonoBehaviour
     void Update()
     {
         transform.position += new Vector3(0, BulletSpeed, 0) * Time.deltaTime;
+
+        if (transform.position.y > 10f) // ajusta el número según tu cámara
+        {
+            Destroy(gameObject);
+        }
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
