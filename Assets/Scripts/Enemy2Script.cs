@@ -6,33 +6,36 @@ using System;
 public class Enemy2Script : MonoBehaviour
 {
     GameObject player;
-    public float amplitud;
-    public float xfrecuency;
-    public float yfrecuency;
-    Vector3 pos;
+    public float speed = 3f;
+    public float amplitude = 2f;
+    public float frecuency =2f;
+    float xInicial;
+    [SerializeField] GameObject LifePowerUp;
+    [SerializeField][Range(0, 1)] float probaDrop = 0.2f; 
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        pos= transform.position; 
+        xInicial= transform.position.x;
     }
 
     // Update is called once per frame
     void Update()
     {
-        float xMove = Mathf.Sin(Time.time * xfrecuency)*amplitud;
-        float yMove = Mathf.Cos(Time.time * yfrecuency)*amplitud;
+        transform.position -= new Vector3(0, speed * Time.deltaTime, 0);
 
-        transform.position =pos + new Vector3(xMove, yMove, 0);
+        float xOffset = Mathf.Sin(Time.time * frecuency) * amplitude;
+        transform.position = new Vector3(xInicial + xOffset, transform.position.y, 0);
 
-        
-        //float xMove =Mathf.Clamp(Vector3.
+        if (transform.position.y < -10f) 
+        {
+            Destroy(gameObject);
+        }
 
-       
-       // transform.position = Mathf.Clamp.(transform.position )
-       // float x = Mathf.Sin(transform.position.x, -8, 8)* Time.deltaTime;
     }
 
+   
     private void OnTriggerEnter2D(Collider2D collision)
     {
 
@@ -45,13 +48,18 @@ public class Enemy2Script : MonoBehaviour
                 player.TakeDamage();
             }
 
+            CancelInvoke("Disparar");
             Destroy(gameObject);
 
         }
-
-
-
-
     }
+    void OnDestroy()
+    {
+        if (!Application.isPlaying) return;
 
+        if (LifePowerUp != null && UnityEngine.Random.value <= probaDrop)
+        {
+            Instantiate(LifePowerUp, transform.position, Quaternion.identity);
+        }
+    }
 }

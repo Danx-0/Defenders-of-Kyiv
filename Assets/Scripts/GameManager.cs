@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine.UI;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
 {
     public int highScore = 0;
@@ -20,12 +21,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] AudioClip gameOverSound;
     [SerializeField] AudioClip buttonClickSound;
     [SerializeField] GameObject MenuPanel;
+    [SerializeField] GameObject pausePanel;
 
-
-    // public Button MenuButton;
-    //public Button rebootButton;
-
-    //    private bool gameOverAsset = false; //para que el panel se mantenga desactivado mientras el juego este corriendo
     private void Awake()
     {
         if (instance == null)
@@ -45,6 +42,21 @@ public class GameManager : MonoBehaviour
         highScore = PlayerPrefs.GetInt("HighScore", 0);
         highScoreText.text = "HighScore:" + highScore;
 
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (Time.timeScale == 1)
+            {
+                PauseGame();
+            }
+            else if (pausePanel.activeSelf)
+            {
+                ContinueGame();
+            }
+        }
     }
     public void IncreaseScore(int amount)
     {
@@ -67,13 +79,7 @@ public class GameManager : MonoBehaviour
             highScore = score;
             PlayerPrefs.SetInt("HighScore", highScore);
             highScoreText.text = "HighScore: " + highScore;
-            //score = HighScore;
-            //PlayerPrefs.SetInt("HighScore", HighScore);
-            //PlayerPrefs.Save();
-            //if (highScoreText != null)
-            //{
-            //    highScoreText.text = "Best: " + HighScore;
-            //}
+          
         }
         if (AudSource != null)
         {
@@ -108,4 +114,21 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1;
     }
 
+    public void PauseGame()
+    {
+        pausePanel.SetActive(true);
+        Time.timeScale = 0;
+    }
+
+    public void ContinueGame()
+    {
+        pausePanel.SetActive(false);
+        Time.timeScale = 1;
+    }
+
+    public void GoToMenu()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(0);
+    }
 }

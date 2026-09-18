@@ -8,7 +8,7 @@ public class SpawnerScript : MonoBehaviour
 {
 
     [SerializeField] float spawn = 5f;
-    [SerializeField] GameObject enemyPrefa;
+    [SerializeField] GameObject[] enemyPrefabs;
 
 
     float xMin;
@@ -30,20 +30,16 @@ public class SpawnerScript : MonoBehaviour
      
     }
 
-    void SpawEnemy2()
+    void SpawEnemy()
     {
         float xRandom = Random.Range(xMin + 1, xMax + 2);
         // Vector2 posicionSpawn = new Vector2(xRandom, ySpawn);   
+        int enemyIndex=Random.Range(0, enemyPrefabs.Length);
 
-
-        Instantiate(enemyPrefa, new Vector3(xRandom, ySpawn, 0), Quaternion.identity);
+        Instantiate(enemyPrefabs[enemyIndex], new Vector3(xRandom, ySpawn, 0), Quaternion.identity);
     }
-    void SpawEnemy()
+    void OnDisable()
     {
-        float xRandom = Random.Range(xMin + 1, xMax +2);
-       // Vector2 posicionSpawn = new Vector2(xRandom, ySpawn);   
-
-
-        Instantiate(enemyPrefa, new Vector3(xRandom,ySpawn, 0 ), Quaternion.identity);    
+        CancelInvoke("SpawEnemy");
     }
 }

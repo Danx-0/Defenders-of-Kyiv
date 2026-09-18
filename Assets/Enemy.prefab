@@ -31,8 +31,8 @@ Transform:
   m_GameObject: {fileID: 6254476879893449189}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.33, y: 3.66, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -6.3345, y: 3.661, z: 0}
+  m_LocalScale: {x: 0.858944, y: 0.8339262, z: 0.8339262}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -109,8 +109,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 5
-  AuShoot: {fileID: 0}
-  gameManager: {fileID: 0}
+  LifePowerUp: {fileID: 2852408265015533073, guid: 3c4ba7748f2d5254fb6e59a6c6e955e2, type: 3}
+  probaDrop: 0.15
 --- !u!50 &1571229868780630145
 Rigidbody2D:
   serializedVersion: 5

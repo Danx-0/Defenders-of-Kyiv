@@ -14,7 +14,7 @@ public class BulletScriipt : MonoBehaviour
     {
         transform.position += new Vector3(0, BulletSpeed, 0) * Time.deltaTime;
 
-        if (transform.position.y > 10f) // ajusta el número según tu cámara
+        if (transform.position.y > 10f) 
         {
             Destroy(gameObject);
         }

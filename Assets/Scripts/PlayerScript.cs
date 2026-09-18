@@ -9,6 +9,7 @@ public class PlayerScript : MonoBehaviour
     public int lifes;
 
     [SerializeField] GameObject Bullet;
+    public int maxLifes = 3;
 
     [SerializeField] private AudioSource shootAu;
 
@@ -44,9 +45,6 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-
-
         Vector3 lim = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, 0));
         float x = Mathf.Clamp(transform.position.x, -lim.x + 0.5f, lim.x - 0.5f);
         float y = Mathf.Clamp(transform.position.y, -lim.y + 0.5f, lim.y - 0.5f);
@@ -59,10 +57,14 @@ public class PlayerScript : MonoBehaviour
            Instantiate(Bullet, transform.position, Quaternion.identity);
            shootAu.Play();
         }
-
-        
     }
-    
+
+    public void AddLife()
+    {
+        lifes = Mathf.Min(lifes + 1, maxLifes);
+        GameManager.instance.UpdateLifes(lifes);
+    }
+
     public void TakeDamage()
     {
         lifes--;
