@@ -6,11 +6,9 @@ public class PlayerScript : MonoBehaviour
     public InputAction avmovement;
     public InputAction FireMov;
     public Rigidbody2D r2D;
-    public int lifes;
-
     [SerializeField] GameObject Bullet;
     public int maxLifes = 3;
-
+    public int lifes;
     [SerializeField] private AudioSource shootAu;
 
     private void FixedUpdate()

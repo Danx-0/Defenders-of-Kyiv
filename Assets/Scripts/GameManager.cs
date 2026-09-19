@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject MenuPanel;
     [SerializeField] GameObject pausePanel;
 
+
     private void Awake()
     {
         if (instance == null)

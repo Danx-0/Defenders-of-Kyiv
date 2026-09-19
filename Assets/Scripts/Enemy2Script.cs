@@ -9,6 +9,7 @@ public class Enemy2Script : MonoBehaviour
     public float speed = 3f;
     public float amplitude = 2f;
     public float frecuency =2f;
+    public int scoreValues = 15;
     float xInicial;
     [SerializeField] GameObject LifePowerUp;
     [SerializeField][Range(0, 1)] float probaDrop = 0.2f; 

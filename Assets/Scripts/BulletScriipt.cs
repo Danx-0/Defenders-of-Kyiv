@@ -24,7 +24,14 @@ public class BulletScriipt : MonoBehaviour
 
         if (collision.CompareTag("Enemy"))
         {
-           GameManager.instance.IncreaseScore(10);
+            int points = 10;
+
+            Enemy2Script enemy2= collision.GetComponent<Enemy2Script>();
+            if (enemy2 != null)
+            {
+                points = enemy2.scoreValues;
+            }
+           GameManager.instance.IncreaseScore(points);
 
            Destroy(collision.gameObject);
            Destroy(gameObject);
