@@ -7,15 +7,9 @@ using System.Xml.Serialization;
 public class SpawnerScript : MonoBehaviour
 {
 
-    //[SerializeField] float spawn = 5f;
+    [SerializeField] float spawn = 5f;
     [SerializeField] GameObject[] enemyPrefabs;
-    [SerializeField] float tiempoInicial = 5f;
-    [SerializeField] float tiempoMinimo = 1.5f;
-    [SerializeField] float reduccionPorSpawn = 0.1f;
-    [SerializeField] int maxEnemigosPorOleada = 10;
-    [SerializeField] float tiempoParaSubirDificultad = 20f;
-    int enemigosActualesPorOleada = 1;
-    float tiempoActual;
+
 
     float xMin;
     float xMax;
@@ -28,11 +22,8 @@ public class SpawnerScript : MonoBehaviour
         xMin = Camera.main.ViewportToWorldPoint(new Vector3(.1f,0,0)).x;
         xMax = Camera.main.ViewportToWorldPoint(new Vector3(.9f,0,0)).x;
         ySpawn= Camera.main.ViewportToWorldPoint(new Vector2(0, 1.25f)).y;
-
-        tiempoActual = tiempoInicial;
-        StartCoroutine(SpawnLoop());
-        StartCoroutine(SubirDificultad());
-        //InvokeRepeating("SpawEnemy", 4f, spawn);
+         
+       InvokeRepeating("SpawEnemy", 4f, spawn);
     }
     void Update()
     {
@@ -49,33 +40,6 @@ public class SpawnerScript : MonoBehaviour
     }
     void OnDisable()
     {
-        StopAllCoroutines();
-    }
-
-    IEnumerator SpawnLoop()
-    {
-        yield return new WaitForSeconds(4f);
-
-        while (true)
-        {
-            int cuantosSalen = Random.Range(1, enemigosActualesPorOleada + 1);
-
-            for (int i = 0; i < cuantosSalen; i++)
-            {
-                SpawEnemy();
-            }
-
-            yield return new WaitForSeconds(tiempoActual);
-
-            tiempoActual = Mathf.Max(tiempoMinimo, tiempoActual - reduccionPorSpawn);
-        }
-    }
-    IEnumerator SubirDificultad()
-    {
-        while (enemigosActualesPorOleada < maxEnemigosPorOleada)
-        {
-            yield return new WaitForSeconds(tiempoParaSubirDificultad);
-            enemigosActualesPorOleada++;
-        }
+        CancelInvoke("SpawEnemy");
     }
 }

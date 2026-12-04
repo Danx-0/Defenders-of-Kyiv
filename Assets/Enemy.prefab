@@ -110,7 +110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 5
   LifePowerUp: {fileID: 2852408265015533073, guid: 3c4ba7748f2d5254fb6e59a6c6e955e2, type: 3}
-  probaDrop: 0.1
+  probaDrop: 0.15
 --- !u!50 &1571229868780630145
 Rigidbody2D:
   serializedVersion: 5

@@ -109,9 +109,8 @@ MonoBehaviour:
   speed: 3
   amplitude: 4
   frecuency: 2
-  scoreValues: 15
   LifePowerUp: {fileID: 2852408265015533073, guid: 3c4ba7748f2d5254fb6e59a6c6e955e2, type: 3}
-  probaDrop: 0.1
+  probaDrop: 0.15
 --- !u!50 &2535045720503323031
 Rigidbody2D:
   serializedVersion: 5
